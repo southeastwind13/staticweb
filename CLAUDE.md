@@ -216,7 +216,10 @@ workflow; `app_location`/`output_location` = `./src`, no build step). Merging/pu
   (ราคาดีสุด)" / "จองห้องนี้" on the homepages all opened LINE's add-friend screen, so a
   guest expecting a booking page met a personal LINE account instead. They now read
   "ทัก LINE ..." / "... on LINE", and the homepage mobile bar is phone + LINE (it was LINE
-  twice). The review count (134 on 10 Nov) is hand-written in ~34 places: grep `134`.
+  twice). On 15 Nov 2026 the same fix reached the 8 ad landing pages (hero, promo cards,
+  event-table rows, mobile bar), the events page and every article navbar ("จองห้องพัก" /
+  "Book now" → "จองผ่านไลน์" / "Book on LINE"). Landing-page mobile-bar labels stay at
+  "ทัก LINE" / "LINE chat": anything longer wraps to two lines at 360-390px. The review count (134 on 10 Nov) is hand-written in ~34 places: grep `134`.
 - **Brand orange (`#fc7e0f`) on the cream surface is only 2.44:1** — below the 4.5:1
   WCAG AA floor for body text, so do not use it as a link colour on cream. The pattern
   in `.bps-contact-list a`, `.bps-line-first-alt a` and `.bps-bio-foot a` is dark ink

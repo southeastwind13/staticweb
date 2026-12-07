@@ -4624,7 +4624,7 @@ section > .container h2.fw-bolder {
 }
 .bps-rating-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px 24px;
     margin-bottom: 10px;
 }

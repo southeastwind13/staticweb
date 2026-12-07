@@ -4509,3 +4509,127 @@ section > .container h2.fw-bolder {
 .fa-utensils::before { content: "\f2e7"; }
 .fa-volume-off::before { content: "\f026"; }
 .fa-wifi::before { content: "\f1eb"; }
+
+/* ==========================================================================
+   Phase K — guest feedback form (/feedback.html, 2026-12)
+   Stars are radio buttons in reverse DOM order (5→1) laid out with
+   row-reverse, so the CSS sibling selector ~ can light every star up to the
+   one picked or hovered. No JS needed for the rating itself.
+   ========================================================================== */
+.bps-feedback-intro { text-align: center; }
+.bps-feedback-en {
+    display: inline-block;
+    font-weight: 400;
+    font-size: 0.85em;
+    color: var(--bps-ink-soft);
+}
+.bps-feedback-form {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--bps-surface-warm);
+    border: 1px solid var(--bps-surface-deep);
+    border-radius: 18px;
+    padding: 32px;
+    font-family: 'Sarabun', sans-serif;
+}
+.bps-feedback-form label {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--bps-ink-soft);
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.bps-feedback-form input[type="text"],
+.bps-feedback-form input[type="date"],
+.bps-feedback-form textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    border: 1px solid #e2d5c6;
+    border-radius: 10px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--bps-ink);
+    background: #fff;
+    box-sizing: border-box;
+}
+.bps-feedback-form input:focus,
+.bps-feedback-form textarea:focus {
+    outline: none;
+    border-color: var(--bps-orange);
+    box-shadow: 0 0 0 3px rgba(252, 126, 15, 0.15);
+}
+.bps-rating {
+    border: 0;
+    margin: 0 0 14px;
+    padding: 0;
+    min-width: 0;
+}
+.bps-rating legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--bps-ink);
+    margin-bottom: 2px;
+}
+.bps-rating-main {
+    text-align: center;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--bps-line);
+}
+.bps-rating-main legend { font-size: 1.1rem; text-align: center; }
+.bps-rating-main .bps-stars { justify-content: center; font-size: 2.6rem; }
+.bps-req { color: #c0392b; }
+.bps-stars {
+    clear: both;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 2px;
+    font-size: 1.9rem;
+    line-height: 1;
+}
+.bps-stars input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.bps-feedback-form .bps-stars label {
+    margin: 0;
+    padding: 2px;
+    font-size: inherit;
+    color: #d9cfc4;
+    cursor: pointer;
+    transition: color 0.12s ease;
+}
+.bps-stars input:checked ~ label,
+.bps-stars label:hover,
+.bps-stars label:hover ~ label {
+    color: var(--bps-orange);
+}
+.bps-stars input:focus-visible + label {
+    outline: 2px solid var(--bps-orange);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+.bps-feedback-hint {
+    color: var(--bps-ink-soft);
+    font-size: 0.92rem;
+    margin: 0 0 10px;
+}
+.bps-rating-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+    margin-bottom: 10px;
+}
+.bps-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 768px) {
+    .bps-feedback-form { padding: 22px 16px; }
+    .bps-rating-grid { grid-template-columns: 1fr; }
+}

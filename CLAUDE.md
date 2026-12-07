@@ -59,6 +59,11 @@ Primary booking channel is **LINE** (`https://line.me/ti/p/FI5YYjJS-X`).
   One page serves every platform; append `?s=ig|fb|tt|yt|gbp|li` to the bio URL and
   `scripts.js` stamps the matching `utm_source` onto every same-origin link on the
   page. See `docs/utm.md`.
+- `src/feedback.html` — guest feedback form (noindex, not in sitemap, reached by QR with
+  `?s=room|counter|line`). Posts to a Google Apps Script web app (URL in `data-endpoint`)
+  that appends to the owner's Sheet "bps customer feedback" and e-mails on 1-3 stars.
+  Script + setup: `docs/feedback-apps-script.gs`, `docs/feedback-form.md`. The Google
+  review button shows for EVERY score — never gate it on rating (Google policy).
 - `src/thanks.html` — booking-form success page (noindex). The inquiry form on every page
   submits via FormSubmit AJAX (see scripts.js) to `baanpermsook@gmail.com` (already
   activated) and redirects here on success.
@@ -235,7 +240,8 @@ workflow; `app_location`/`output_location` = `./src`, no build step). Merging/pu
   `page_path`/`page_lang`, mirrors to `dataLayer` for GTM, and fires the Google Ads
   conversion when the `ADS` block at the top of that section is filled in (empty = off).
   Events: `booking_form_submit` (thank-you page, the key conversion), `line_click`,
-  `phone_click`, `map_click`, `social_click`, `ota_click`, `form_start`.
+  `phone_click`, `map_click`, `social_click`, `ota_click`, `form_start`,
+  `feedback_start`, `feedback_submit`.
   Setup/verification steps for the GA4 + Ads UI: `docs/google-analytics-setup.md`.
 - **Verify analytics changes over the network, never from the console.** A dropped event
   throws no error and logs nothing — that is exactly how the `send_to` bug survived. Load

@@ -276,6 +276,69 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ---------------------------------------------------------------------------
+  // Guest feedback form (/feedback.html) → Google Sheet via Apps Script
+  // ---------------------------------------------------------------------------
+  // data-endpoint holds the Apps Script web-app /exec URL (setup:
+  // docs/feedback-form.md). Sent as text/plain so the browser makes no CORS
+  // preflight, which Apps Script cannot answer.
+  // The Google review button is revealed for EVERY submission, whatever the
+  // score — gating it on a high score breaks Google's review policy.
+  var feedbackForm = document.querySelector('.bps-feedback-form');
+  if (feedbackForm) {
+    var fbIsEn = /^\/en\//.test(location.pathname);
+    var fbMsg = function (msg) {
+      var el = feedbackForm.querySelector('.bps-form-result');
+      if (el) { el.textContent = msg; el.style.color = '#c0392b'; }
+    };
+    var fbStarted = false;
+    feedbackForm.addEventListener('change', function () {
+      if (fbStarted) return;
+      fbStarted = true;
+      track('feedback_start');
+    });
+    feedbackForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var endpoint = feedbackForm.getAttribute('data-endpoint') || '';
+      var data = {};
+      new FormData(feedbackForm).forEach(function (val, key) { data[key] = val; });
+      if (!data.overall) {
+        fbMsg('กรุณาให้คะแนนภาพรวมก่อนส่ง · Please rate your overall stay');
+        return;
+      }
+      if (!endpoint) {
+        fbMsg('ระบบยังไม่เปิดใช้งาน กรุณาแจ้งพนักงาน · The form is not active yet');
+        return;
+      }
+      data.lang = fbIsEn ? 'en' : 'th';
+      data.source = ((new URLSearchParams(location.search)).get('s') || 'direct').slice(0, 30);
+
+      var btn = feedbackForm.querySelector('.bps-form-submit');
+      var prev = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'กำลังส่ง… · Sending…'; }
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'failed');
+          track('feedback_submit', { rating: Number(data.overall), feedback_source: data.source });
+          feedbackForm.hidden = true;
+          var intro = document.getElementById('bps-feedback-intro');
+          if (intro) intro.hidden = true;
+          var done = document.getElementById('bps-feedback-done');
+          if (done) { done.hidden = false; done.scrollIntoView({ block: 'start' }); }
+        })
+        .catch(function () {
+          fbMsg('ส่งไม่สำเร็จ กรุณาลองใหม่ หรือทักไลน์ @Baanpermsook · Could not send, please try again');
+          if (btn) { btn.disabled = false; btn.textContent = prev; }
+        });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // Link-in-bio hub (/links.html): stamp utm_* onto internal links
   // ---------------------------------------------------------------------------
   // One static page has to serve every social bio, so it cannot know which

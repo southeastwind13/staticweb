@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <!-- Google Tag Manager + Google tag (gtag.js) — same deferred loader as every page.
+         Keep gtm.js before gtag.js — see the send_to note in scripts.js. -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CG82G9GPN5');
+    (function () {
+        var loaded = false, evts = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+        function load() {
+            if (loaded) return;
+            loaded = true;
+            evts.forEach(function (e) { removeEventListener(e, load, true); });
+            ['https://www.googletagmanager.com/gtm.js?id=GTM-PLKLTZT',
+             'https://www.googletagmanager.com/gtag/js?id=G-CG82G9GPN5'].forEach(function (src) {
+                var j = document.createElement('script');
+                j.async = true;
+                j.src = src;
+                document.head.appendChild(j);
+            });
+        }
+        evts.forEach(function (e) { addEventListener(e, load, { capture: true, passive: true, once: true }); });
+        if (document.readyState === 'complete') load(); else addEventListener('load', load);
+    })();
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="แบบสอบถามความพึงพอใจผู้เข้าพัก โรงแรมบ้านเพิ่มสุข อิมแพ็ค เมืองทอง">
+    <title>บอกเราหน่อย พักแล้วเป็นยังไง | โรงแรมบ้านเพิ่มสุข</title>
+    <link rel="canonical" href="https://www.baanpermsook.com/feedback.html">
+    <link rel="icon" type="image/x-icon" href="assets/logo_bps.ico">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLKLTZT"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container px-5">
+            <a class="navbar-brand" href="index.html">โรงแรมบ้านเพิ่มสุข อิมแพ็ค เมืองทองธานี</a>
+        </div>
+    </nav>
+
+    <!--
+      Guest feedback page. Reached from a QR code in the rooms / at the counter
+      (tag the QR URL with ?s=room or ?s=counter to tell them apart in the Sheet).
+      noindex and NOT in sitemap.xml.
+
+      Answers go to a Google Sheet through an Apps Script web app:
+      paste its /exec URL into data-endpoint below. Script + setup steps:
+      docs/feedback-apps-script.gs and docs/feedback-form.md.
+
+      POLICY: the Google review button after submitting is shown to EVERY guest,
+      whatever score they gave. Showing it only to happy guests is "review
+      gating", which Google's review policy forbids. Do not add a score check.
+    -->
+    <section class="bps-booking-section">
+        <div class="bps-container">
+            <div id="bps-feedback-intro" class="bps-feedback-intro">
+                <h1 class="bps-section-title">พักกับเราแล้วเป็นยังไงบ้าง?</h1>
+                <p class="bps-section-subtitle">
+                    ใช้เวลาไม่ถึง 1 นาที ทุกความเห็นส่งตรงถึงเจ้าของ และเราอ่านทุกข้อความ<br>
+                    <span class="bps-feedback-en">How was your stay? It takes under a minute, and the owner reads every reply.</span>
+                </p>
+            </div>
+
+            <form class="bps-feedback-form" data-endpoint="https://script.google.com/macros/s/AKfycbx1CX8kk7l9b_Xl8d-wyCE-s2xQZBX26_QpwDTXeJbD5xJt7g8ara-Z9y57Y3nHOu6z/exec" novalidate>
+                <fieldset class="bps-rating bps-rating-main">
+                    <legend>ภาพรวมการเข้าพัก <span class="bps-feedback-en">Overall</span> <span class="bps-req">*</span></legend>
+                    <div class="bps-stars">
+                        <input type="radio" id="overall-5" name="overall" value="5"><label for="overall-5" title="5">★</label>
+                        <input type="radio" id="overall-4" name="overall" value="4"><label for="overall-4" title="4">★</label>
+                        <input type="radio" id="overall-3" name="overall" value="3"><label for="overall-3" title="3">★</label>
+                        <input type="radio" id="overall-2" name="overall" value="2"><label for="overall-2" title="2">★</label>
+                        <input type="radio" id="overall-1" name="overall" value="1"><label for="overall-1" title="1">★</label>
+                    </div>
+                </fieldset>
+
+                <p class="bps-feedback-hint">ให้คะแนนแต่ละเรื่อง (ข้ามได้ถ้าไม่ได้ใช้) <span class="bps-feedback-en">Rate each part — skip any you didn't use</span></p>
+
+                <div class="bps-rating-grid">
+                    <fieldset class="bps-rating">
+                        <legend>ความสะอาด <span class="bps-feedback-en">Cleanliness</span></legend>
+                        <div class="bps-stars">
+                            <input type="radio" id="clean-5" name="clean" value="5"><label for="clean-5" title="5">★</label>
+                            <input type="radio" id="clean-4" name="clean" value="4"><label for="clean-4" title="4">★</label>
+                            <input type="radio" id="clean-3" name="clean" value="3"><label for="clean-3" title="3">★</label>
+                            <input type="radio" id="clean-2" name="clean" value="2"><label for="clean-2" title="2">★</label>
+                            <input type="radio" id="clean-1" name="clean" value="1"><label for="clean-1" title="1">★</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="bps-rating">
+                        <legend>ห้องพัก แอร์ ที่นอน <span class="bps-feedback-en">Room &amp; bed</span></legend>
+                        <div class="bps-stars">
+                            <input type="radio" id="room-5" name="room" value="5"><label for="room-5" title="5">★</label>
+                            <input type="radio" id="room-4" name="room" value="4"><label for="room-4" title="4">★</label>
+                            <input type="radio" id="room-3" name="room" value="3"><label for="room-3" title="3">★</label>
+                            <input type="radio" id="room-2" name="room" value="2"><label for="room-2" title="2">★</label>
+                            <input type="radio" id="room-1" name="room" value="1"><label for="room-1" title="1">★</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="bps-rating">
+                        <legend>อาหารเช้า <span class="bps-feedback-en">Breakfast</span></legend>
+                        <div class="bps-stars">
+                            <input type="radio" id="breakfast-5" name="breakfast" value="5"><label for="breakfast-5" title="5">★</label>
+                            <input type="radio" id="breakfast-4" name="breakfast" value="4"><label for="breakfast-4" title="4">★</label>
+                            <input type="radio" id="breakfast-3" name="breakfast" value="3"><label for="breakfast-3" title="3">★</label>
+                            <input type="radio" id="breakfast-2" name="breakfast" value="2"><label for="breakfast-2" title="2">★</label>
+                            <input type="radio" id="breakfast-1" name="breakfast" value="1"><label for="breakfast-1" title="1">★</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="bps-rating">
+                        <legend>พนักงาน <span class="bps-feedback-en">Staff</span></legend>
+                        <div class="bps-stars">
+                            <input type="radio" id="staff-5" name="staff" value="5"><label for="staff-5" title="5">★</label>
+                            <input type="radio" id="staff-4" name="staff" value="4"><label for="staff-4" title="4">★</label>
+                            <input type="radio" id="staff-3" name="staff" value="3"><label for="staff-3" title="3">★</label>
+                            <input type="radio" id="staff-2" name="staff" value="2"><label for="staff-2" title="2">★</label>
+                            <input type="radio" id="staff-1" name="staff" value="1"><label for="staff-1" title="1">★</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="bps-rating">
+                        <legend>ที่จอดรถ <span class="bps-feedback-en">Parking</span></legend>
+                        <div class="bps-stars">
+                            <input type="radio" id="parking-5" name="parking" value="5"><label for="parking-5" title="5">★</label>
+                            <input type="radio" id="parking-4" name="parking" value="4"><label for="parking-4" title="4">★</label>
+                            <input type="radio" id="parking-3" name="parking" value="3"><label for="parking-3" title="3">★</label>
+                            <input type="radio" id="parking-2" name="parking" value="2"><label for="parking-2" title="2">★</label>
+                            <input type="radio" id="parking-1" name="parking" value="1"><label for="parking-1" title="1">★</label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="bps-rating">
+                        <legend>ความคุ้มค่า <span class="bps-feedback-en">Value for money</span></legend>
+                        <div class="bps-stars">
+                            <input type="radio" id="value-5" name="value" value="5"><label for="value-5" title="5">★</label>
+                            <input type="radio" id="value-4" name="value" value="4"><label for="value-4" title="4">★</label>
+                            <input type="radio" id="value-3" name="value" value="3"><label for="value-3" title="3">★</label>
+                            <input type="radio" id="value-2" name="value" value="2"><label for="value-2" title="2">★</label>
+                            <input type="radio" id="value-1" name="value" value="1"><label for="value-1" title="1">★</label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <label>ชอบอะไร หรืออยากให้เราปรับปรุงอะไร <span class="bps-feedback-en">What did you like, and what should we fix?</span>
+                    <textarea name="comment" rows="4" maxlength="2000"></textarea>
+                </label>
+
+                <div class="bps-form-row">
+                    <label>วันที่เข้าพัก (ไม่บังคับ) <span class="bps-feedback-en">Stay date, optional</span>
+                        <input type="date" name="stay_date">
+                    </label>
+                    <label>เบอร์ห้อง (ไม่บังคับ) <span class="bps-feedback-en">Room no., optional</span>
+                        <input type="text" name="room_no" maxlength="20" autocomplete="off">
+                    </label>
+                </div>
+
+                <!-- honeypot: hidden from people, bots fill it -->
+                <input type="text" name="website" tabindex="-1" autocomplete="off" class="bps-hp" aria-hidden="true">
+
+                <button type="submit" class="bps-form-submit">ส่งความเห็น · Send</button>
+                <p class="bps-form-result" role="status" aria-live="polite"></p>
+            </form>
+
+            <div id="bps-feedback-done" class="bps-thanks-box" hidden>
+                <div class="bps-thanks-icon"><i class="fas fa-circle-check"></i></div>
+                <h2 class="bps-section-title">ขอบคุณมากครับ 🙏</h2>
+                <p class="bps-section-subtitle">
+                    เราได้รับความเห็นของคุณแล้ว ถ้ามีเวลาอีกนิด ช่วยเล่าประสบการณ์บน Google ให้คนอื่นได้อ่านด้วยนะครับ<br>
+                    <span class="bps-feedback-en">Thank you! If you have a moment, a Google review helps other travellers find us.</span>
+                </p>
+                <div class="bps-cta-buttons" style="justify-content:center;">
+                    <!-- TODO(owner): replace with the g.page/r/…/review link from
+                         Google Business Profile → "Ask for reviews"; it opens the
+                         review box directly. The Maps link below makes guests hunt for it. -->
+                    <a href="https://maps.app.goo.gl/EBG2Zk9efFbtqHaT7" target="_blank" rel="noopener" class="bps-btn bps-btn-primary" data-review-link>
+                        <i class="fab fa-google"></i> รีวิวบน Google
+                    </a>
+                    <a href="index.html" class="bps-btn bps-btn-secondary">กลับหน้าหลัก</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>

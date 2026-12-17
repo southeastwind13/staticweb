@@ -381,6 +381,55 @@ Pantip เป็นแหล่งที่ LLM ภาษาไทยอ่า�
 - **อัปเดต `events.html` ให้สดเสมอ** — เป็นหน้าเดียวในเว็บที่ผูกโรงแรมเข้ากับ
   ชื่ออีเวนต์จริง มีค่าต่อคำค้นแบบ "คอนเสิร์ต [ชื่อวง] อิมแพ็ค พักที่ไหน"
 
+#### 5.4.1 ChatGPT Business Hub — claim โปรไฟล์ใน ChatGPT (ตรวจ 20 พ.ย. 2026)
+
+OpenAI เปิดให้เจ้าของ claim ธุรกิจใน ChatGPT ได้ (`chatgpt.com` → Business Hub ที่แถบข้าง)
+ฟรี ไม่ต้องมีบัญชี Ads แหล่งที่มา: help.openai.com/en/articles/20001635
+
+**ข้อจำกัดที่ต้องรู้ก่อน:** คู่มือเขียนว่า *"Local stores and restaurants can currently
+claim only an existing U.S. listing."* และ *"Availability depends on the business's
+location and type."* โรงแรมในไทยเป็นธุรกิจ local นอกสหรัฐฯ จึง**น่าจะยังไม่เข้าเกณฑ์**
+แต่คู่มือไม่ได้ปิดตายไว้ ทางเดียวที่จะรู้คือให้เจ้าของเข้าไปค้นเอง (Claude ทำแทนไม่ได้
+เพราะต้องใช้บัญชี ChatGPT ของเจ้าของ และขั้น Persona ต้องใช้บัตรประชาชนตัวจริง)
+
+**ขั้นตอน (เจ้าของทำ ~10 นาที):**
+1. ล็อกอิน ChatGPT → Business Hub → ค้น "Baan Perm Sook" และ "บ้านเพิ่มสุข"
+2. ไม่เจอ / ไม่มีปุ่ม claim → จบ แค่จดไว้ แล้วกลับมาลองใหม่ทุก 1-2 เดือน
+   อย่าใช้ปุ่ม "add an online business" — โรงแรมไม่ใช่ธุรกิจออนไลน์ และโปรไฟล์ที่ publish
+   แล้ว support ลบให้ไม่ได้
+3. เจอ → ยืนยันด้วย **Business phone** (SMS ไป 094-962-5955) ถ้าเบอร์ในรายการตรง
+   หรือ **Website domain** (เพิ่ม TXT record ใน DNS ของ baanpermsook.com — ใครถือ DNS ต้องทำ)
+4. ผ่าน Persona: บัตรประชาชน + ชื่อนิติบุคคล/ผู้ประกอบการ**ตามใบทะเบียน** (ไม่ใช่ชื่อโรงแรม)
+5. หลังอนุมัติ กรอกโปรไฟล์ด้วยข้อมูลด้านล่าง
+
+**ข้อมูลพร้อมวาง** (ตรงกับ `llms.txt` — ถ้าแก้ที่นี่ต้องแก้ที่นั่นด้วย):
+
+- Website: `https://www.baanpermsook.com/`
+- Category: Hotel
+- Logo: `src/assets/images/main_logo.jpg` (4515x2538 — ครอปเป็นสี่เหลี่ยมจัตุรัสก่อน;
+  `logo_bps.png` เล็กแค่ 100px ใช้ไม่ได้)
+- Cover photo: `src/assets/images/derived/og-exterior-1200x630.jpg`
+- Description (EN):
+  > Baan Perm Sook is a 21-room garden-style hotel in Pak Kret, Nonthaburi, about 3.8 km
+  > (7-10 minutes) from IMPACT Muang Thong Thani. Rooms from 1,090 THB per night with
+  > breakfast included, free Wi-Fi and free parking (15 spaces). Pet-friendly: dogs and
+  > cats welcome for 350 THB (up to 10 kg) or 500 THB (larger) per pet, per night.
+  > 24-hour staff and late check-in for concert and event guests. No restaurant, bar or
+  > pool; there is an on-site coffee shop. Book directly via LINE @Baanpermsook or
+  > +66 94 962 5955.
+- Description (TH):
+  > โรงแรมบ้านเพิ่มสุข โรงแรมสไตล์สวน 21 ห้อง ที่ปากเกร็ด นนทบุรี ห่างอิมแพ็ค เมืองทองธานี
+  > ประมาณ 3.8 กม. (7-10 นาที) ห้องพักเริ่ม 1,090 บาท/คืน รวมอาหารเช้า Wi-Fi ฟรี
+  > ที่จอดรถฟรี 15 คัน รับสัตว์เลี้ยง สุนัขและแมว ตัวเล็ก (ไม่เกิน 10 กก.) 350 บาท
+  > ตัวใหญ่ 500 บาท ต่อตัว ต่อคืน พนักงาน 24 ชม. เช็กอินดึกได้สำหรับคนมาดูคอนเสิร์ต
+  > ไม่มีร้านอาหาร บาร์ หรือสระว่ายน้ำ มีร้านกาแฟในโรงแรม จองตรงทาง LINE @Baanpermsook
+  > หรือโทร 094-962-5955
+
+ต่อให้ claim ได้ OpenAI ก็บอกเองว่าไม่ช่วยเรื่องอันดับ ("ChatGPT will continue to make
+independent recommendations") ของที่ได้จริงคือ (ก) คุมข้อเท็จจริงบนโปรไฟล์ได้ ซึ่งตรงกับ
+ปัญหา §2.3 ที่ AI ตอบผิด และ (ข) หน้า Insights นับว่า ChatGPT เอ่ยชื่อโรงแรมกี่ครั้ง
+ซึ่งเป็นตัววัดผลที่ §6 ยังไม่มี งานนี้จึงคุ้มแค่ 10 นาทีที่ลองเข้าไปเช็ก ไม่ใช่งานหลัก
+
 ### 5.5 ระดับ 4 — ทางที่ต้องจ่ายเงิน
 
 ถ้าเจ้าของยอมลงงบ นี่คือลำดับความคุ้ม:
